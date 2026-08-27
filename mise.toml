@@ -1,0 +1,8 @@
+[settings]
+python.uv_venv_auto = "create|source" # create .venv if missing, then activate
+
+[tools]
+"github:artempyanykh/marksman" = "latest"
+markdownlint-cli2 = "latest"
+taplo = "latest"
+"pipx:mdformat" = "latest"
