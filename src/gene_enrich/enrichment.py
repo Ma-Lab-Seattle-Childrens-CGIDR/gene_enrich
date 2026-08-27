@@ -60,31 +60,31 @@ def gene_enrich(
     output_path = pathlib.Path(output)
     # Read in the background genes
     match background_path.suffix:
-        case "xlsx":
+        case ".xlsx":
             background_gene_set = set(
                 pd.read_excel(background_path, header=None, names=["gene"])["gene"]
             )
-        case "csv":
+        case ".csv":
             background_gene_set = set(
                 pd.read_csv(background_path, header=None, names=["gene"])["gene"]
             )
         case s:
             raise RuntimeError(
-                f"Background genes file has invalid extension, exptected csv or xlsx but received {s}"
+                f"Background genes file has invalid extension, exptected .csv or .xlsx but received {s}"
             )
     # Read in the genes of interest
     match interest_path.suffix:
-        case "xlsx":
+        case ".xlsx":
             genes_of_interest_set = set(
                 pd.read_excel(interest_path, header=None, names=["gene"])["gene"]
             )
-        case "csv":
+        case ".csv":
             genes_of_interest_set = set(
                 pd.read_csv(interest_path, header=None, names=["gene"])["gene"]
             )
         case s:
             raise RuntimeError(
-                f"Genes of interest file has invalid extension, exptected csv or xlsx but received {s}"
+                f"Genes of interest file has invalid extension, exptected .csv or .xlsx but received {s}"
             )
     genes_of_interest_set &= background_gene_set
     # Now, for each pathway file, find the enrichment
@@ -139,9 +139,9 @@ def gene_enrich(
     # Now just need to save the output
     click.echo(f"Saving results to {output_path}")
     match output_path.suffix:
-        case "csv":
+        case ".csv":
             enrichment_results_df.to_csv(output_path, index=True)
-        case "xlsx":
+        case ".xlsx":
             enrichment_results_df.to_excel(
                 output_path, index=True, sheet_name="Enrichment Results"
             )
