@@ -6,10 +6,9 @@ readme = "README.md"
 authors = [{ name = "Braden Griebel", email = "bgriebel@uw.edu" }]
 requires-python = ">=3.11"
 dependencies = [
-    "click>=8.5.0",
-    "pandas>=3.0.5",
-    "scipy>=1.15.0",
-    "tqdm>=4.70.0",
+  "click>=8.5.0",
+  "pandas>=3.0.5",
+  "scipy>=1.15.0",
 ]
 
 [project.scripts]
