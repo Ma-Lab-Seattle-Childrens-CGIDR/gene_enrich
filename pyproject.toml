@@ -1,0 +1,23 @@
+[project]
+name = "gene-enrich"
+version = "0.1.0"
+description = "Script for performing Gene Enrichment Analysis"
+readme = "README.md"
+authors = [{ name = "Braden Griebel", email = "bgriebel@uw.edu" }]
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.5.0",
+    "pandas>=3.0.5",
+    "scipy>=1.15.0",
+    "tqdm>=4.70.0",
+]
+
+[project.scripts]
+gene-enrich = "gene_enrich:main"
+
+[build-system]
+requires = ["uv_build>=0.11.23,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["ruff>=0.16.4", "ty>=0.0.75"]
