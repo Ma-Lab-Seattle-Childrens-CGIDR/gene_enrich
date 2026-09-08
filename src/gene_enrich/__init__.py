@@ -1,5 +1,5 @@
-from .enrichment import gene_enrich
+from .app import cli
 
 
 def main() -> None:
-    gene_enrich()
+    cli()
