@@ -214,7 +214,7 @@ def enrich(
 @click.option(
     "-f",
     "--format",
-    help=f"Format of the input file (available: {','.join(EXTRACT_FUNCTIONS.keys())})",
+    help=f"Format of the input file (available: {','.join(EXTRACT_FUNCTIONS.keys())}), case-insensitive",
 )
 @click.option(
     "--filter",
@@ -231,7 +231,7 @@ def extract(input_file: str, output: str, format: str, filter: str, verbose: int
         click.echo("Trying to create output directory")
     output_dir.mkdir(parents=True, exist_ok=True)
     try:
-        extract_fn = EXTRACT_FUNCTIONS[format]
+        extract_fn = EXTRACT_FUNCTIONS[format.lower()]
     except KeyError:
         click.echo(
             f"Unrecognized format, allowed formats (case insensitive) are {EXTRACT_FUNCTIONS.keys()}"

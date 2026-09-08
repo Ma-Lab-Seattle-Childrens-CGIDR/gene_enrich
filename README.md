@@ -53,18 +53,18 @@ named some-pathway-name.csv or some-pathway-name.xlsx.
 
 The format described above for the pathways to check for enrichment is can be
 generated from alternative formats by using the `extract` command. Currently
-this can only extract JSON files from GSEA, but more formats will be supported
-in the future (if you have one that you want, please open an issue on this
-repository requesting it :)).
+this can only extract JSON files from MSigDB, but more formats will be
+supported in the future (if you have one that you want, please open an issue on
+this repository requesting it :)).
 
 To actually perform the extraction, run
 
 ```{bash}
-gene-enrich extract --input-file <gsea-pathway-file>.json --output <output-directory-path> -f <format-of-pathways-file> --filter <substring-to-filter-pathway-names-by>
+gene-enrich extract --input-file <msigdb-pathway-file>.json --output <output-directory-path> -f <format-of-pathways-file> --filter <substring-to-filter-pathway-names-by>
 ```
 
 which will create a directory at `output-directory-path` (if it doesn't exist),
-and then extract the pathways from the GSEA file and write csv files to that
+and then extract the pathways from the MSigDB file and write csv files to that
 directory, named after the pathway with a single column of the genes in that
 pathway (i.e. the expected format for input into the `enrich` subcommand).
 

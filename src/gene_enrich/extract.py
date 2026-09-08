@@ -8,7 +8,7 @@ from collections.abc import Iterable
 import pandas as pd
 
 
-def extract_gsea(
+def extract_msigdb(
     input_file: pathlib.Path, filter: str
 ) -> Iterable[tuple[str, pd.Series]]:
     filter_re = re.compile(filter)
@@ -23,4 +23,4 @@ def extract_gsea(
     return pathway_dict.items()
 
 
-EXTRACT_FUNCTIONS = {"gsea": extract_gsea}
+EXTRACT_FUNCTIONS = {"msigdb": extract_msigdb}
