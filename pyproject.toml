@@ -1,6 +1,6 @@
 [project]
 name = "gene-enrich"
-version = "0.3.0"
+version = "0.3.1"
 description = "Script for performing Gene Enrichment Analysis"
 readme = "README.md"
 authors = [{ name = "Braden Griebel", email = "bgriebel@uw.edu" }]
