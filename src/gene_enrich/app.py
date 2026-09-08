@@ -39,6 +39,12 @@ def cli():
     default="enrichment.csv",
 )
 @click.option(
+    "-c",
+    "--minimum-count",
+    help="Minimum number of genes in a pathway to perform enrichment on",
+    default=5,
+)
+@click.option(
     "-a",
     "--alternative",
     help="Which alternative to use for the Fisher exact tests (two-sided, less, greater)",
@@ -60,6 +66,7 @@ def enrich(
     background,
     interest,
     pathways,
+    minimum_count,
     output,
     alternative,
     false_discovery_method,
@@ -149,6 +156,12 @@ def enrich(
                     f"Pathway {pathway_name} Genes before filtering: {pathway_gene_set}"
                 )
             pathway_gene_set = pathway_gene_set & background_gene_set
+            if (path_count := len(pathway_gene_set)) < minimum_count:
+                if verbose > 1:
+                    click.echo(
+                        f"Pathway {pathway_name} has too few genes: {path_count}<{minimum_count}"
+                    )
+                continue
             if verbose > 2:
                 click.echo(
                     f"Pathway {pathway_name} Genes after filtering: {pathway_gene_set}"
@@ -230,14 +243,17 @@ def extract(input_file: str, output: str, format: str, filter: str, verbose: int
     if verbose > 0:
         click.echo("Trying to create output directory")
     output_dir.mkdir(parents=True, exist_ok=True)
+    if verbose > 1:
+        click.echo("Getting extraction function")
     try:
         extract_fn = EXTRACT_FUNCTIONS[format.lower()]
     except KeyError:
         click.echo(
             f"Unrecognized format, allowed formats (case insensitive) are {EXTRACT_FUNCTIONS.keys()}"
         )
-    for name, pathway_series in extract_fn(input_path, filter):
-        pathway_series.to_csv(output_dir / f"{name}.csv", index=False, header=False)
+    with click.progressbar(extract_fn(input_path, filter), hidden=verbose < 1) as bar:
+        for name, pathway_series in bar:
+            pathway_series.to_csv(output_dir / f"{name}.csv", index=False, header=False)
 
 
 cli.add_command(enrich)
